@@ -1,0 +1,89 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-cream-50 text-ink-700 font-sans;
+    font-feature-settings: "ss01", "cv11";
+  }
+  h1, h2, h3, h4 {
+    @apply font-display text-ink-900;
+    font-feature-settings: "ss01";
+  }
+  ::selection {
+    @apply bg-ink-900 text-cream-50;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-6 py-3 bg-ink-900 text-cream-50
+           font-medium rounded-none hover:bg-ink-700 transition-colors duration-200
+           focus:outline-none focus:ring-2 focus:ring-ochre-500 focus:ring-offset-2 focus:ring-offset-cream-50;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center px-6 py-3 border border-ink-900
+           text-ink-900 font-medium hover:bg-ink-900 hover:text-cream-50
+           transition-colors duration-200;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center px-4 py-2 text-ink-700
+           hover:text-ink-900 font-medium transition-colors duration-200;
+  }
+  .input {
+    @apply w-full px-4 py-3 border border-ink-200 bg-cream-50 text-ink-900
+           placeholder-ink-300 focus:outline-none focus:border-ink-900
+           transition-colors duration-200;
+  }
+  .card {
+    @apply border border-ink-200 bg-cream-50 p-6 transition-all duration-300;
+  }
+  .card-hover {
+    @apply hover:border-ink-900 hover:-translate-y-1 hover:shadow-[8px_8px_0_0_#1c1a16];
+  }
+  .tag {
+    @apply inline-block px-2 py-1 text-xs font-medium tracking-wide uppercase
+           border border-ink-300 text-ink-500;
+  }
+  .section {
+    @apply max-w-7xl mx-auto px-6 lg:px-12;
+  }
+  .display-xl {
+    @apply font-display text-5xl md:text-7xl lg:text-8xl font-light tracking-tightest leading-[0.95];
+  }
+  .display-lg {
+    @apply font-display text-4xl md:text-5xl font-light tracking-tightest leading-tight;
+  }
+  .display-md {
+    @apply font-display text-3xl md:text-4xl font-light tracking-tight leading-tight;
+  }
+  .eyebrow {
+    @apply font-mono text-xs uppercase tracking-widest text-ochre-600;
+  }
+}
+
+/* Scroll animations */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-up {
+  animation: fadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Subtle grain overlay effect for atmosphere */
+.grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.025;
+  z-index: 1000;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
